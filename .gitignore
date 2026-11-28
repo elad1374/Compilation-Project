@@ -3,3 +3,5 @@ src/Lexer.java
 *.class
 output/
 submission/
+src/Parser.java
+src/TokenNames.java

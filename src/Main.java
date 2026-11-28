@@ -11,8 +11,8 @@ public class Main
 		Parser p;
 		Symbol s;
 		AstProgram ast;
-		FileReader fileReader;
-		PrintWriter fileWriter;
+		FileReader fileReader=null;
+		PrintWriter fileWriter=null;
 		String inputFileName = argv[0];
 		String outputFileName = argv[1];
 		
@@ -27,7 +27,7 @@ public class Main
 			/* [2] Initialize a file writer */
 			/********************************/
 			fileWriter = new PrintWriter(outputFileName);
-			
+
 			/******************************/
 			/* [3] Initialize a new lexer */
 			/******************************/
@@ -42,6 +42,9 @@ public class Main
 			/* [5] 3 ... 2 ... 1 ... Parse !!! */
 			/***********************************/
 			ast = (AstProgram) p.parse().value;
+
+			/*If parsing completed successfully, write OK */
+			fileWriter.print("OK");
 			
 			/*************************/
 			/* [6] Print the AST ... */
@@ -58,10 +61,29 @@ public class Main
 			/*************************************/
 			AstGraphviz.getInstance().finalizeFile();
     	}
-			     
+		catch (LexicalErrorException e)
+		{
+			fileWriter.print("ERROR");
+		}
+		catch (SyntaxErrorException e)
+		{
+			fileWriter.print("ERROR(" + e.getLine() + ")");
+		}
 		catch (Exception e)
 		{
 			e.printStackTrace();
+		}
+		finally
+		{	
+			try{
+				if (fileReader != null) fileReader.close();
+				if (fileWriter != null) fileWriter.close();
+			}
+			catch (IOException e)
+			{
+				e.printStackTrace();
+			}
+			
 		}
 	}
 }
