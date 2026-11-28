@@ -55,7 +55,6 @@ OUTPUT   = ${OUTPUT_DIR}/ParseStatus.txt
 # TARGET #
 ##########
 all:
-	clear
 	@echo "*****************************"
 	@echo "*                           *"
 	@echo "*                           *"
