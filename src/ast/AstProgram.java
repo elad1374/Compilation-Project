@@ -27,7 +27,7 @@ public class AstProgram extends AstNode
         /***************************************/
         /* PRINT CORRESPONDING DERIVATION RULE */
         /***************************************/
-        System.out.print("====================== program -> decs\n");
+        // System.out.print("====================== program -> decs\n");
 
         /*******************************/
         /* COPY INPUT DATA MEMBERS ... */
@@ -43,7 +43,7 @@ public class AstProgram extends AstNode
         /*********************************/
         /* AST NODE TYPE = AST PROGRAM   */
         /*********************************/
-        System.out.print("AST NODE PROGRAM\n");
+        // System.out.print("AST NODE PROGRAM\n");
 
         /**************************************************/
         /* RECURSIVELY PRINT THE LIST OF DECLARATIONS...  */

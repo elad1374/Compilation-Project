@@ -7,12 +7,12 @@ public class AstTypeVoid extends AstType
         serialNumber = AstNodeSerialNumber.getFresh();
         this.lineNumber = lineNumber;
         
-        System.out.print("====================== type -> TYPE_VOID\n");
+        // System.out.print("====================== type -> TYPE_VOID\n");
     }
 
     public void printMe()
     {
-        System.out.print("AST NODE TYPE VOID\n");
+        // System.out.print("AST NODE TYPE VOID\n");
         AstGraphviz.getInstance().logNode(serialNumber, "TYPE_VOID");
     }
 }

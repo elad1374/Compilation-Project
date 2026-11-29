@@ -23,7 +23,7 @@ public class AstCField extends AstNode
         /***************************************/
         /* PRINT CORRESPONDING DERIVATION RULE */
         /***************************************/
-        System.out.print("====================== cField -> varDec\n");
+        // System.out.print("====================== cField -> varDec\n");
 
         /*******************************/
         /* COPY INPUT DATA MEMBERS ... */
@@ -47,7 +47,7 @@ public class AstCField extends AstNode
         /***************************************/
         /* PRINT CORRESPONDING DERIVATION RULE */
         /***************************************/
-        System.out.print("====================== cField -> funcDec\n");
+        // System.out.print("====================== cField -> funcDec\n");
 
         /*******************************/
         /* COPY INPUT DATA MEMBERS ... */
@@ -64,7 +64,7 @@ public class AstCField extends AstNode
         /********************************/
         /* AST NODE TYPE = AST CFIELD   */
         /********************************/
-        System.out.print("AST NODE CFIELD\n");
+        // System.out.print("AST NODE CFIELD\n");
 
         /*****************************************************/
         /* RECURSIVELY PRINT WHICHEVER MEMBER IS NOT NULL... */

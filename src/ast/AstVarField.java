@@ -20,7 +20,7 @@ public class AstVarField extends AstVar
 		/***************************************/
 		/* PRINT CORRESPONDING DERIVATION RULE */
 		/***************************************/
-		System.out.format("====================== var -> var DOT ID( %s )\n",fieldName);
+		// System.out.format("====================== var -> var DOT ID( %s )\n",fieldName);
 
 		/*******************************/
 		/* COPY INPUT DATA MEMBERS ... */
@@ -37,13 +37,13 @@ public class AstVarField extends AstVar
 		/*********************************/
 		/* AST NODE TYPE = AST FIELD VAR */
 		/*********************************/
-		System.out.print("AST NODE FIELD VAR\n");
+		// System.out.print("AST NODE FIELD VAR\n");
 
 		/**********************************************/
 		/* RECURSIVELY PRINT VAR, then FIELD NAME ... */
 		/**********************************************/
 		if (var != null) var.printMe();
-		System.out.format("FIELD NAME( %s )\n",fieldName);
+		// System.out.format("FIELD NAME( %s )\n",fieldName);
 
 		/***************************************/
 		/* PRINT Node to AST GRAPHVIZ DOT file */

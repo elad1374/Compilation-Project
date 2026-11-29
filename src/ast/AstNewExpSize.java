@@ -10,14 +10,14 @@ public class AstNewExpSize extends AstNewExp
         serialNumber = AstNodeSerialNumber.getFresh();
         this.lineNumber = lineNumber;
         
-        System.out.print("====================== newExp -> NEW type LBRACK exp RBRACK\n");
+        // System.out.print("====================== newExp -> NEW type LBRACK exp RBRACK\n");
         this.type = type;
         this.exp = exp;
     }
 
     public void printMe()
     {
-        System.out.print("AST NODE NEW EXP ARRAY\n");
+        // System.out.print("AST NODE NEW EXP ARRAY\n");
 
         if (type != null) type.printMe();
         if (exp != null) exp.printMe();

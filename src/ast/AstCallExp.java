@@ -30,13 +30,13 @@ public class AstCallExp extends AstNode
         /* PRINT CORRESPONDING DERIVATION RULE */
         /***************************************/
         if (var != null && exps != null) {
-            System.out.format("====================== callExp -> var DOT ID( %s ) LPAREN exps RPAREN\n", id);
+            // System.out.format("====================== callExp -> var DOT ID( %s ) LPAREN exps RPAREN\n", id);
         } else if (var != null && exps == null) {
-            System.out.format("====================== callExp -> var DOT ID( %s ) LPAREN RPAREN\n", id);
+            // System.out.format("====================== callExp -> var DOT ID( %s ) LPAREN RPAREN\n", id);
         } else if (var == null && exps != null) {
-            System.out.format("====================== callExp -> ID( %s ) LPAREN exps RPAREN\n", id);
+            // System.out.format("====================== callExp -> ID( %s ) LPAREN exps RPAREN\n", id);
         } else { // var == null && exps == null
-            System.out.format("====================== callExp -> ID( %s ) LPAREN RPAREN\n", id);
+            // System.out.format("====================== callExp -> ID( %s ) LPAREN RPAREN\n", id);
         }
 
         /*******************************/
@@ -55,7 +55,7 @@ public class AstCallExp extends AstNode
         /***********************************/
         /* AST NODE TYPE = AST CALL EXP    */
         /***********************************/
-        System.out.format("AST NODE CALL EXP( %s )\n", id);
+        // System.out.format("AST NODE CALL EXP( %s )\n", id);
 
         /***************************************************/
         /* RECURSIVELY PRINT THE VAR AND THE ARGUMENTS...  */

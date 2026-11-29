@@ -27,8 +27,8 @@ public class AstDecList extends AstNode
         /***************************************/
         /* PRINT CORRESPONDING DERIVATION RULE */
         /***************************************/
-        if (tail != null) System.out.print("====================== decs -> dec decs\n");
-        if (tail == null) System.out.print("====================== decs -> dec\n");
+        // if (tail != null) System.out.print("====================== decs -> dec decs\n");
+        // if (tail == null) System.out.print("====================== decs -> dec\n");
 
         /*******************************/
         /* COPY INPUT DATA MEMBERS ... */
@@ -42,7 +42,7 @@ public class AstDecList extends AstNode
         /******************************************/
         /* AST NODE TYPE = AST DECLARATION LIST   */
         /******************************************/
-        System.out.print("AST NODE DEC LIST\n");
+        // System.out.print("AST NODE DEC LIST\n");
         
         if (head != null) head.printMe();
         if (tail != null) tail.printMe();

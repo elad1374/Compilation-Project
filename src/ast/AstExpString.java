@@ -19,7 +19,7 @@ public class AstExpString extends AstExp
 		/***************************************/
 		/* PRINT CORRESPONDING DERIVATION RULE */
 		/***************************************/
-		System.out.format("====================== exp -> STRING\n");
+		// System.out.format("====================== exp -> STRING\n");
 
 		/*******************************/
 		/* COPY INPUT DATA MEMBERS ... */
@@ -35,7 +35,7 @@ public class AstExpString extends AstExp
 		/*******************************/
 		/* AST NODE TYPE = AST INT EXP */
 		/*******************************/
-		System.out.format("AST NODE EXP STRING( %S )\n",value);
+		// System.out.format("AST NODE EXP STRING( %S )\n",value);
 
 		/*********************************/
 		/* Print to AST GRAPHVIZ DOT file */

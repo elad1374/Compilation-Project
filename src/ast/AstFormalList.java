@@ -27,8 +27,8 @@ public class AstFormalList extends AstNode
         /***************************************/
         /* PRINT CORRESPONDING DERIVATION RULE */
         /***************************************/
-        if (tail != null) System.out.print("====================== formals -> formal COMMA formals\n");
-        if (tail == null) System.out.print("====================== formals -> formal\n");
+        // if (tail != null) System.out.print("====================== formals -> formal COMMA formals\n");
+        // if (tail == null) System.out.print("====================== formals -> formal\n");
 
         /*******************************/
         /* COPY INPUT DATA MEMBERS ... */
@@ -42,7 +42,7 @@ public class AstFormalList extends AstNode
         /*****************************************/
         /* AST NODE TYPE = AST FORMAL PARAM LIST */
         /*****************************************/
-        System.out.print("AST NODE FORMAL LIST\n");
+        // System.out.print("AST NODE FORMAL LIST\n");
         if (head != null) head.printMe();
         if (tail != null) tail.printMe();
 

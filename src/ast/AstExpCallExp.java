@@ -19,7 +19,7 @@ public class AstExpCallExp extends AstExp
 		/***************************************/
 		/* PRINT CORRESPONDING DERIVATION RULE */
 		/***************************************/
-		System.out.format("====================== exp -> callExp\n");
+		// System.out.format("====================== exp -> callExp\n");
 
 		/*******************************/
 		/* COPY INPUT DATA MEMBERS ... */
@@ -35,7 +35,7 @@ public class AstExpCallExp extends AstExp
 		/*******************************/
 		/* AST NODE TYPE = AST INT EXP */
 		/*******************************/
-		System.out.format("AST NODE CALL EXP\n");
+		// System.out.format("AST NODE CALL EXP\n");
 
         /* Print */
         if (callExp != null) callExp.printMe();

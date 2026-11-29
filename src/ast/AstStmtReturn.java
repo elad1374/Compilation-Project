@@ -20,9 +20,9 @@ public class AstStmtReturn extends AstStmt
         /* PRINT CORRESPONDING DERIVATION RULE */
         /***************************************/
         if (exp != null) {
-            System.out.print("====================== stmt -> RETURN exp SEMICOLON\n");
+            // System.out.print("====================== stmt -> RETURN exp SEMICOLON\n");
         } else {
-            System.out.print("====================== stmt -> RETURN SEMICOLON\n");
+            // System.out.print("====================== stmt -> RETURN SEMICOLON\n");
         }
 
         /*******************************/
@@ -33,7 +33,7 @@ public class AstStmtReturn extends AstStmt
 
     public void printMe()
     {
-        System.out.print("AST NODE STMT RETURN\n");
+        // System.out.print("AST NODE STMT RETURN\n");
 
         if (exp != null) exp.printMe();
 

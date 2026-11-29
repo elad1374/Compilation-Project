@@ -10,7 +10,7 @@ public class AstArrayTypedef extends AstDec
         serialNumber = AstNodeSerialNumber.getFresh();
         this.lineNumber = lineNumber;
         
-        System.out.format("====================== arrayTypedef -> ARRAY ID( %s ) EQ type LBRACK RBRACK SEMICOLON\n", name);
+        // System.out.format("====================== arrayTypedef -> ARRAY ID( %s ) EQ type LBRACK RBRACK SEMICOLON\n", name);
         
         this.name = name;
         this.type = type;
@@ -18,7 +18,7 @@ public class AstArrayTypedef extends AstDec
 
     public void printMe()
     {
-        System.out.format("AST NODE ARRAY TYPEDEF( %s )\n", name);
+        // System.out.format("AST NODE ARRAY TYPEDEF( %s )\n", name);
 
         if (type != null) type.printMe();
 

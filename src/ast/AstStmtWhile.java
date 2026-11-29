@@ -13,14 +13,14 @@ public class AstStmtWhile extends AstStmt
         serialNumber = AstNodeSerialNumber.getFresh();
         this.lineNumber = lineNumber;
         
-        System.out.print("====================== stmt -> WHILE LPAREN exp RPAREN LBRACE stmtList RBRACE\n");
+        // System.out.print("====================== stmt -> WHILE LPAREN exp RPAREN LBRACE stmtList RBRACE\n");
         this.cond = cond;
         this.body = body;
     }
 
     public void printMe()
     {
-        System.out.print("AST NODE STMT WHILE\n");
+        // System.out.print("AST NODE STMT WHILE\n");
 
         if (cond != null) cond.printMe();
         if (body != null) body.printMe();

@@ -32,9 +32,9 @@ public class AstFuncDec extends AstDec
         /* PRINT CORRESPONDING DERIVATION RULE */
         /***************************************/
         if (formals != null) {
-            System.out.format("====================== funcDec -> type ID( %s ) LPAREN formals RPAREN LBRACE stmtList RBRACE\n", name);
+            // System.out.format("====================== funcDec -> type ID( %s ) LPAREN formals RPAREN LBRACE stmtList RBRACE\n", name);
         } else {
-            System.out.format("====================== funcDec -> type ID( %s ) LPAREN RPAREN LBRACE stmtList RBRACE\n", name);
+            // System.out.format("====================== funcDec -> type ID( %s ) LPAREN RPAREN LBRACE stmtList RBRACE\n", name);
         }
 
         /*******************************/
@@ -54,7 +54,7 @@ public class AstFuncDec extends AstDec
         /********************************************/
         /* AST NODE TYPE = AST FUNCTION DECLARATION */
         /********************************************/
-        System.out.format("AST NODE FUNC DEC( %s )\n", name);
+        // System.out.format("AST NODE FUNC DEC( %s )\n", name);
 
         /*******************************************************/
         /* RECURSIVELY PRINT RETURN TYPE, FORMALS, AND BODY... */

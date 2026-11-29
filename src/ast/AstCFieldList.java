@@ -27,8 +27,8 @@ public class AstCFieldList extends AstNode
         /***************************************/
         /* PRINT CORRESPONDING DERIVATION RULE */
         /***************************************/
-        if (tail != null) System.out.print("====================== cFields -> cField cFields\n");
-        if (tail == null) System.out.print("====================== cFields -> cField\n");
+        // if (tail != null) System.out.print("====================== cFields -> cField cFields\n");
+        // if (tail == null) System.out.print("====================== cFields -> cField\n");
 
         /*******************************/
         /* COPY INPUT DATA MEMBERS ... */
@@ -42,7 +42,7 @@ public class AstCFieldList extends AstNode
         /******************************************/
         /* AST NODE TYPE = AST CLASS FIELD LIST   */
         /******************************************/
-        System.out.print("AST NODE CFIELD LIST\n");
+        // System.out.print("AST NODE CFIELD LIST\n");
         
         if (head != null) head.printMe();
         if (tail != null) tail.printMe();

@@ -17,7 +17,7 @@ public class AstExpNil extends AstExp
 		/***************************************/
 		/* PRINT CORRESPONDING DERIVATION RULE */
 		/***************************************/
-		System.out.format("====================== exp -> NIL\n");
+		// System.out.format("====================== exp -> NIL\n");
 	}
 
 	/************************************************/
@@ -28,7 +28,7 @@ public class AstExpNil extends AstExp
 		/*******************************/
 		/* AST NODE TYPE = AST INT EXP */
 		/*******************************/
-		System.out.format("AST NODE EXP NIL\n");
+		// System.out.format("AST NODE EXP NIL\n");
 
 		/*********************************/
 		/* Print to AST GRAPHVIZ DOT file */

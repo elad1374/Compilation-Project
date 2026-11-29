@@ -27,7 +27,7 @@ public class AstFormal extends AstNode
         /***************************************/
         /* PRINT CORRESPONDING DERIVATION RULE */
         /***************************************/
-        System.out.format("====================== formal -> type ID( %s )\n", name);
+        // System.out.format("====================== formal -> type ID( %s )\n", name);
 
         /*******************************/
         /* COPY INPUT DATA MEMBERS ... */
@@ -41,7 +41,7 @@ public class AstFormal extends AstNode
         /************************************/
         /* AST NODE TYPE = AST FORMAL PARAM */
         /************************************/
-        System.out.format("AST NODE FORMAL( %s )\n", name);
+        // System.out.format("AST NODE FORMAL( %s )\n", name);
         if (type != null) type.printMe();
 
         AstGraphviz.getInstance().logNode(serialNumber, String.format("FORMAL\n(%s)", name));

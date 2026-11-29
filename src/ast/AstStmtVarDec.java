@@ -19,7 +19,7 @@ public class AstStmtVarDec extends AstStmt
         /***************************************/
         /* PRINT CORRESPONDING DERIVATION RULE */
         /***************************************/
-        System.out.print("====================== stmt -> varDec\n");
+        // System.out.print("====================== stmt -> varDec\n");
 
         /*******************************/
         /* COPY INPUT DATA MEMBERS ... */
@@ -29,7 +29,7 @@ public class AstStmtVarDec extends AstStmt
 
     public void printMe()
     {
-        System.out.print("AST NODE STMT VAR DEC\n");
+        // System.out.print("AST NODE STMT VAR DEC\n");
 
         if (varDec != null) varDec.printMe();
 

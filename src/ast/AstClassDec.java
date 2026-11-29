@@ -31,9 +31,9 @@ public class AstClassDec extends AstDec
         /* PRINT CORRESPONDING DERIVATION RULE */
         /***************************************/
         if (superClassName != null) {
-            System.out.format("====================== classDec -> CLASS ID( %s ) EXTENDS ID( %s ) LBRACE cFields RBRACE\n", name, superClassName);
+            // System.out.format("====================== classDec -> CLASS ID( %s ) EXTENDS ID( %s ) LBRACE cFields RBRACE\n", name, superClassName);
         } else {
-            System.out.format("====================== classDec -> CLASS ID( %s ) LBRACE cFields RBRACE\n", name);
+            // System.out.format("====================== classDec -> CLASS ID( %s ) LBRACE cFields RBRACE\n", name);
         }
 
         /*******************************/
@@ -52,7 +52,7 @@ public class AstClassDec extends AstDec
         /*****************************************/
         /* AST NODE TYPE = AST CLASS DECLARATION */
         /*****************************************/
-        System.out.format("AST NODE CLASS DEC( %s )\n", name);
+        // System.out.format("AST NODE CLASS DEC( %s )\n", name);
 
         /**************************************************/
         /* RECURSIVELY PRINT THE LIST OF CLASS FIELDS...  */

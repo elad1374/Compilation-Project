@@ -15,7 +15,7 @@ public class AstVarDec extends AstDec
         serialNumber = AstNodeSerialNumber.getFresh();
         this.lineNumber = lineNumber;
 
-        System.out.format("====================== varDec -> type ID( %s ) SEMICOLON\n", name);
+        // System.out.format("====================== varDec -> type ID( %s ) SEMICOLON\n", name);
         this.type = type;
         this.name = name;
     }
@@ -28,7 +28,7 @@ public class AstVarDec extends AstDec
         serialNumber = AstNodeSerialNumber.getFresh();
         this.lineNumber = lineNumber;
 
-        System.out.format("====================== varDec -> type ID( %s ) ASSIGN exp SEMICOLON\n", name);
+        // System.out.format("====================== varDec -> type ID( %s ) ASSIGN exp SEMICOLON\n", name);
         this.type = type;
         this.name = name;
         this.exp = exp;
@@ -42,7 +42,7 @@ public class AstVarDec extends AstDec
         serialNumber = AstNodeSerialNumber.getFresh();
         this.lineNumber = lineNumber;
         
-        System.out.format("====================== varDec -> type ID( %s ) ASSIGN newExp SEMICOLON\n", name);
+        // System.out.format("====================== varDec -> type ID( %s ) ASSIGN newExp SEMICOLON\n", name);
         this.type = type;
         this.name = name;
         this.newExp = newExp;
@@ -50,7 +50,7 @@ public class AstVarDec extends AstDec
 
     public void printMe()
     {
-        System.out.format("AST NODE VAR DEC( %s )\n", name);
+        // System.out.format("AST NODE VAR DEC( %s )\n", name);
 
         if (type != null) type.printMe();
         if (exp != null) exp.printMe();

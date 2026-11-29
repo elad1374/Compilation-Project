@@ -12,13 +12,13 @@ public class AstStmtCallExp extends AstStmt
         serialNumber = AstNodeSerialNumber.getFresh();
         this.lineNumber = lineNumber;
         
-        System.out.print("====================== stmt -> callExp SEMICOLON\n");
+        // System.out.print("====================== stmt -> callExp SEMICOLON\n");
         this.callExp = callExp;
     }
 
     public void printMe()
     {
-        System.out.print("AST NODE STMT CALL EXP\n");
+        // System.out.print("AST NODE STMT CALL EXP\n");
 
         if (callExp != null) callExp.printMe();
 

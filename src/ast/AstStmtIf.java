@@ -14,7 +14,7 @@ public class AstStmtIf extends AstStmt
     {
         serialNumber = AstNodeSerialNumber.getFresh();
         this.lineNumber = lineNumber;
-        System.out.print("====================== stmt -> IF LPAREN exp RPAREN LBRACE stmtList RBRACE\n");
+        // System.out.print("====================== stmt -> IF LPAREN exp RPAREN LBRACE stmtList RBRACE\n");
         this.cond = cond;
         this.body = body;
         this.elseBody = null;
@@ -25,7 +25,7 @@ public class AstStmtIf extends AstStmt
         serialNumber = AstNodeSerialNumber.getFresh();
         this.lineNumber = lineNumber;
         
-        System.out.print("====================== stmt -> IF LPAREN exp RPAREN LBRACE stmtList RBRACE ELSE LBRACE stmtList RBRACE\n");
+        // System.out.print("====================== stmt -> IF LPAREN exp RPAREN LBRACE stmtList RBRACE ELSE LBRACE stmtList RBRACE\n");
         this.cond = cond;
         this.body = body;
         this.elseBody = elseBody;
@@ -33,7 +33,7 @@ public class AstStmtIf extends AstStmt
 
     public void printMe()
     {
-        System.out.print("AST NODE STMT IF\n");
+        // System.out.print("AST NODE STMT IF\n");
 
         if (cond != null) cond.printMe();
         if (body != null) body.printMe();

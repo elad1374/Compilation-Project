@@ -30,10 +30,10 @@ public class AstExpInt extends AstExp
 		/***************************************/
 		/* PRINT CORRESPONDING DERIVATION RULE */
 		/***************************************/
-		if(MINUS)
-			System.out.format("====================== exp -> MINUS INT( %d )\n", this.value);
-		else
-			System.out.format("====================== exp -> INT( %d )\n", this.value);
+		// if(MINUS)
+			// System.out.format("====================== exp -> MINUS INT( %d )\n", this.value);
+		// else
+			// System.out.format("====================== exp -> INT( %d )\n", this.value);
 	}
 
 	/************************************************/
@@ -44,10 +44,10 @@ public class AstExpInt extends AstExp
 		/*******************************/
 		/* AST NODE TYPE = AST INT EXP */
 		/*******************************/
-		if(MINUS)
-			System.out.format("AST NODE EXP MINUS INT( %d )\n",value);
-		else
-			System.out.format("AST NODE EXP INT( %d )\n",value);
+		// if(MINUS)
+			// System.out.format("AST NODE EXP MINUS INT( %d )\n",value);
+		// else
+			// System.out.format("AST NODE EXP INT( %d )\n",value);
 
 		/*********************************/
 		/* Print to AST GRAPHVIZ DOT file */

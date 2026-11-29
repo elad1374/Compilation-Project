@@ -20,8 +20,8 @@ public class AstExpList extends AstNode
         serialNumber = AstNodeSerialNumber.getFresh();
         this.lineNumber = lineNumber;
 
-        if (tail != null) System.out.print("====================== exps -> exp COMMA exps\n");
-        if (tail == null) System.out.print("====================== exps -> exp\n");
+        // if (tail != null) System.out.print("====================== exps -> exp COMMA exps\n");
+        // if (tail == null) System.out.print("====================== exps -> exp\n");
 
         this.head = head;
         this.tail = tail;
@@ -29,7 +29,7 @@ public class AstExpList extends AstNode
 
     public void printMe()
     {
-        System.out.print("AST NODE EXP LIST\n");
+        // System.out.print("AST NODE EXP LIST\n");
         
         if (head != null) head.printMe();
         if (tail != null) tail.printMe();

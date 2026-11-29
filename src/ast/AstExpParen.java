@@ -19,7 +19,7 @@ public class AstExpParen extends AstExp
 		/***************************************/
 		/* PRINT CORRESPONDING DERIVATION RULE */
 		/***************************************/
-		System.out.format("====================== exp -> LPAREN exp RPAREN\n");
+		// System.out.format("====================== exp -> LPAREN exp RPAREN\n");
 
 		/*******************************/
 		/* COPY INPUT DATA MEMBERS ... */
@@ -35,7 +35,7 @@ public class AstExpParen extends AstExp
 		/*******************************/
 		/* AST NODE TYPE = AST INT EXP */
 		/*******************************/
-		System.out.print("AST NODE EXP PAREN\n");
+		// System.out.print("AST NODE EXP PAREN\n");
 
 		/*****************************/
 		/* RECURSIVELY PRINT exp ... */
