@@ -140,7 +140,6 @@ COMMENT_CHAR      = [a-zA-Z0-9 \t\(\)\[\]\{\}\?\!\+\-\*\/\.\;]
 
 {STRING} 			{ 
 	String text = yytext();
-	text = text.substring(1, text.length() - 1);
 	return symbol(TokenNames.STRING, text);
 }
 {INVALID_STRING} 	{ return symbol(TokenNames.LEXICAL_ERROR);}

@@ -5,3 +5,9 @@ output/
 submission/
 src/Parser.java
 src/TokenNames.java
+*.pdf
+neg/
+self-check/
+ex1_feedback_330371063/
+ids.txt
+PARSER
