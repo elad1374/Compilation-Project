@@ -1,5 +1,7 @@
 package ast;
 
+import types.*;
+
 public class AstStmtAssign extends AstStmt
 {
 	
@@ -72,5 +74,14 @@ public class AstStmtAssign extends AstStmt
 		if (var != null) AstGraphviz.getInstance().logEdge(serialNumber,var.serialNumber);
 		if (exp != null) AstGraphviz.getInstance().logEdge(serialNumber,exp.serialNumber);
 		if (newExp != null) AstGraphviz.getInstance().logEdge(serialNumber,newExp.serialNumber);
+	}
+
+	/*****************************************************************/
+	/* Owner: Student C. x := e (spec 2.4) */
+	/*****************************************************************/
+	@Override
+	public Type semantMe()
+	{
+		throw new UnsupportedOperationException("TODO(C): AstStmtAssign.semantMe");
 	}
 }

@@ -1,5 +1,8 @@
 package ast;
 
+import types.*;
+import symboltable.*;
+
 public class AstVarDec extends AstDec 
 {
     public AstType type;
@@ -64,4 +67,44 @@ public class AstVarDec extends AstDec
         if (exp != null) AstGraphviz.getInstance().logEdge(serialNumber, exp.serialNumber);
         if (newExp != null) AstGraphviz.getInstance().logEdge(serialNumber, newExp.serialNumber);
     }
+
+	/*****************************************************************/
+	/* Owner: Student A. The declared type (spec 2.1). Also used by  */
+	/* AstClassDec for fields.                                       */
+	/*****************************************************************/
+	public Type semantDeclaredType()
+	{
+		Type t = type.semantMe();
+		// TODO(A): a variable cannot have type void
+		return t;
+	}
+
+	/*****************************************************************/
+	/* Owner: Student A. Checks the initializer, if any, against the */
+	/* declared type (spec 2.4). Also used by AstClassDec for fields.*/
+	/*****************************************************************/
+	public void semantInitializer(Type declared)
+	{
+		Type init = null;
+		if (exp != null)    init = exp.semantMe();
+		if (newExp != null) init = newExp.semantMe();
+		if (init != null && !TypeChecks.isAssignable(declared, init))
+		{
+			throw semanticError();
+		}
+	}
+
+	/*****************************************************************/
+	/* Owner: Student A. A global or local variable. Class fields    */
+	/* are handled by AstClassDec.                                   */
+	/*****************************************************************/
+	@Override
+	public Type semantMe()
+	{
+		Type t = semantDeclaredType();
+		// TODO(A): the name must not be declared already in the current scope (one namespace, spec 2.7)
+		semantInitializer(t);
+		SymbolTable.getInstance().enter(name, t, SymbolKind.VARIABLE);
+		return null;
+	}
 }

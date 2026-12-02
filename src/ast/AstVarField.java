@@ -1,5 +1,7 @@
 package ast;
 
+import types.*;
+
 public class AstVarField extends AstVar
 {
 	public AstVar var;
@@ -56,5 +58,14 @@ public class AstVarField extends AstVar
 		/* PRINT Edges to AST GRAPHVIZ DOT file */
 		/****************************************/
 		if (var != null) AstGraphviz.getInstance().logEdge(serialNumber,var.serialNumber);
+	}
+
+	/*****************************************************************/
+	/* Owner: Student B. v.f field access (spec 2.2) */
+	/*****************************************************************/
+	@Override
+	public Type semantMe()
+	{
+		throw new UnsupportedOperationException("TODO(B): AstVarField.semantMe");
 	}
 }

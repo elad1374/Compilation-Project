@@ -1,5 +1,7 @@
 package ast;
 
+import types.*;
+
 public class AstStmtWhile extends AstStmt
 {
     public AstExp cond;
@@ -32,4 +34,13 @@ public class AstStmtWhile extends AstStmt
         if (cond != null) AstGraphviz.getInstance().logEdge(serialNumber, cond.serialNumber);
         if (body != null) AstGraphviz.getInstance().logEdge(serialNumber, body.serialNumber);
     }
+
+	/*****************************************************************/
+	/* Owner: Student C. while, with a BLOCK scope (spec 2.5, 2.7) */
+	/*****************************************************************/
+	@Override
+	public Type semantMe()
+	{
+		throw new UnsupportedOperationException("TODO(C): AstStmtWhile.semantMe");
+	}
 }

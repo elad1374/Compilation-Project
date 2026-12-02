@@ -1,5 +1,7 @@
 package ast;
 
+import types.*;
+
 public class AstCField extends AstNode
 {
     /****************/
@@ -85,4 +87,13 @@ public class AstCField extends AstNode
         if (varDec != null) AstGraphviz.getInstance().logEdge(serialNumber, varDec.serialNumber);
         if (funcDec != null) AstGraphviz.getInstance().logEdge(serialNumber, funcDec.serialNumber);
     }
+
+	/*****************************************************************/
+	/* Owner: Student B. one class member (spec 2.2) */
+	/*****************************************************************/
+	@Override
+	public Type semantMe()
+	{
+		throw new UnsupportedOperationException("TODO(B): AstCField.semantMe");
+	}
 }

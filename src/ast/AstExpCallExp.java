@@ -1,5 +1,7 @@
 package ast;
 
+import types.*;
+
 public class AstExpCallExp extends AstExp
 {
 	public AstCallExp callExp;
@@ -48,5 +50,11 @@ public class AstExpCallExp extends AstExp
 					"CALL EXP");
 
 		if (callExp != null) AstGraphviz.getInstance().logEdge(serialNumber, callExp.serialNumber);
+	}
+
+	@Override
+	public Type semantMe()
+	{
+		return callExp.semantMe();
 	}
 }

@@ -1,5 +1,7 @@
 package ast;
 
+import types.*;
+
 /********************************************************************************/
 /* Please note!!!                                                               */
 /* EBNF Rule:                                                                   */
@@ -77,4 +79,13 @@ public class AstClassDec extends AstDec
         /****************************************/
         if (fields != null) AstGraphviz.getInstance().logEdge(serialNumber, fields.serialNumber);
     }
+
+	/*****************************************************************/
+	/* Owner: Student B. class declarations, fields, methods (spec 2.2) */
+	/*****************************************************************/
+	@Override
+	public Type semantMe()
+	{
+		throw new UnsupportedOperationException("TODO(B): AstClassDec.semantMe");
+	}
 }

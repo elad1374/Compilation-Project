@@ -11,3 +11,7 @@ self-check/
 ex1_feedback_330371063/
 ids.txt
 PARSER
+SEMANT
+*.zip
+ex2/
+ex3/

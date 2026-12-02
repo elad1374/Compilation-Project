@@ -1,5 +1,7 @@
 package ast;
 
+import types.*;
+
 /********************************************************************************/
 /* EBNF Rule:                                                                   */
 /* program ::= dec { dec }                                                      */
@@ -65,4 +67,11 @@ public class AstProgram extends AstNode
         // TODO optional here or later we do it on main
         // AstGraphviz.getInstance().finalizeFile();
     }
+
+	@Override
+	public Type semantMe()
+	{
+		if (decs != null) decs.semantMe();
+		return null;
+	}
 }

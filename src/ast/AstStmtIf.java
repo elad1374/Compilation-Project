@@ -1,5 +1,7 @@
 package ast;
 
+import types.*;
+
 public class AstStmtIf extends AstStmt
 {
     public AstExp cond;
@@ -47,4 +49,13 @@ public class AstStmtIf extends AstStmt
         if (body != null) AstGraphviz.getInstance().logEdge(serialNumber, body.serialNumber);
         if (elseBody != null) AstGraphviz.getInstance().logEdge(serialNumber, elseBody.serialNumber);
     }
+
+	/*****************************************************************/
+	/* Owner: Student C. if, with a BLOCK scope (spec 2.5, 2.7) */
+	/*****************************************************************/
+	@Override
+	public Type semantMe()
+	{
+		throw new UnsupportedOperationException("TODO(C): AstStmtIf.semantMe");
+	}
 }

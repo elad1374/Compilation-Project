@@ -1,5 +1,8 @@
 package ast;
 
+import types.*;
+import symboltable.*;
+
 	/*************************/
 	/* USED AS ID CLASS!!!!! */
 	/*************************/
@@ -51,5 +54,19 @@ public class AstVarSimple extends AstVar
 		AstGraphviz.getInstance().logNode(
 				serialNumber,
 			String.format("SIMPLE\nVAR\n(%s)",name));
+	}
+
+	/*****************************************************************/
+	/* Owner: Student A. A variable name (spec 2.7).                 */
+	/*****************************************************************/
+	@Override
+	public Type semantMe()
+	{
+		SymbolTableEntry e = SymbolTable.getInstance().find(name);
+		if (e == null || e.kind != SymbolKind.VARIABLE)
+		{
+			throw semanticError();
+		}
+		return e.type;
 	}
 }

@@ -1,5 +1,7 @@
 package ast;
 
+import types.*;
+
 public class AstExpVar extends AstExp
 {
 	public AstVar var;
@@ -54,5 +56,11 @@ public class AstExpVar extends AstExp
 		/****************************************/
 		AstGraphviz.getInstance().logEdge(serialNumber,var.serialNumber);
 			
+	}
+
+	@Override
+	public Type semantMe()
+	{
+		return var.semantMe();
 	}
 }

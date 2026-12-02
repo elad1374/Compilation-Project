@@ -1,5 +1,7 @@
 package ast;
 
+import types.*;
+
 public class AstTypeString extends AstType
 {
     public AstTypeString(int lineNumber)
@@ -14,4 +16,10 @@ public class AstTypeString extends AstType
         // System.out.print("AST NODE TYPE STRING\n");
         AstGraphviz.getInstance().logNode(serialNumber, "TYPE_STRING");
     }
+
+	@Override
+	public Type semantMe()
+	{
+		return TypeString.getInstance();
+	}
 }

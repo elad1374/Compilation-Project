@@ -1,5 +1,7 @@
 package ast;
 
+import types.*;
+
 public class AstNewExpSize extends AstNewExp
 {
     public AstType type;
@@ -29,4 +31,13 @@ public class AstNewExpSize extends AstNewExp
         if (type != null) AstGraphviz.getInstance().logEdge(serialNumber, type.serialNumber);
         if (exp != null) AstGraphviz.getInstance().logEdge(serialNumber, exp.serialNumber);
     }
+
+	/*****************************************************************/
+	/* Owner: Student C. new T[e] (spec 2.3) */
+	/*****************************************************************/
+	@Override
+	public Type semantMe()
+	{
+		throw new UnsupportedOperationException("TODO(C): AstNewExpSize.semantMe");
+	}
 }

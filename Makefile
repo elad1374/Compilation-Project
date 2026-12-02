@@ -49,7 +49,7 @@ CUP_FLAGS =                                \
 # DEFINITIONS :: PARSER #
 #########################
 INPUT    = ${INPUT_DIR}/Input.txt
-OUTPUT   = ${OUTPUT_DIR}/ParseStatus.txt
+OUTPUT   = ${OUTPUT_DIR}/SemanticStatus.txt
 
 ##########
 # TARGET #
@@ -58,11 +58,11 @@ all:
 	@echo "*****************************"
 	@echo "*                           *"
 	@echo "*                           *"
-	@echo "* [0] Remove PARSER program *"
+	@echo "* [0] Remove SEMANT program *"
 	@echo "*                           *"
 	@echo "*                           *"
 	@echo "*****************************"
-	rm -rf PARSER
+	rm -rf SEMANT
 	@echo "\n"
 	@echo "************************************************************"
 	@echo "*                                                          *"
@@ -111,7 +111,7 @@ all:
 	@echo "*                                                         *"
 	@echo "*                                                         *"
 	@echo "***********************************************************"
-	jar cfm PARSER ${MANIFEST_FILE} -C ${BIN_DIR} .
+	jar cfm SEMANT ${MANIFEST_FILE} -C ${BIN_DIR} .
 
 debug: all
 	@echo "\n"
@@ -122,7 +122,7 @@ debug: all
 	@echo "*                           *"
 	@echo "*                           *"
 	@echo "*****************************"
-	java -jar PARSER ${INPUT} ${OUTPUT}
+	java -jar SEMANT ${INPUT} ${OUTPUT}
 	@echo "\n"
 	@echo "***************************************"
 	@echo "*                                     *"

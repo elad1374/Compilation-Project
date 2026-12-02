@@ -1,5 +1,7 @@
 package ast;
 
+import types.*;
+
 /********************************************/
 /* List of class members: cField { cField } */
 /********************************************/
@@ -52,4 +54,13 @@ public class AstCFieldList extends AstNode
         if (head != null) AstGraphviz.getInstance().logEdge(serialNumber, head.serialNumber);
         if (tail != null) AstGraphviz.getInstance().logEdge(serialNumber, tail.serialNumber);
     }
+
+	/*****************************************************************/
+	/* Owner: Student B. class member list (spec 2.2) */
+	/*****************************************************************/
+	@Override
+	public Type semantMe()
+	{
+		throw new UnsupportedOperationException("TODO(B): AstCFieldList.semantMe");
+	}
 }

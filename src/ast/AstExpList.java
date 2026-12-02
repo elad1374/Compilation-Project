@@ -1,5 +1,7 @@
 package ast;
 
+import types.*;
+
 /*********************************************/
 /* List of call arguments: exp { COMMA exp } */
 /*********************************************/
@@ -39,4 +41,11 @@ public class AstExpList extends AstNode
         if (head != null) AstGraphviz.getInstance().logEdge(serialNumber, head.serialNumber);
         if (tail != null) AstGraphviz.getInstance().logEdge(serialNumber, tail.serialNumber);
     }
+
+	/* The types of all expressions in the list, in order */
+	public TypeList semantTypes()
+	{
+		Type headType = head.semantMe();
+		return new TypeList(headType, tail == null ? null : tail.semantTypes());
+	}
 }

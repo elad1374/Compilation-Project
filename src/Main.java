@@ -43,14 +43,20 @@ public class Main
 			/***********************************/
 			ast = (AstProgram) p.parse().value;
 
-			/*If parsing completed successfully, write OK */
-			fileWriter.print("OK");
-			
 			/*************************/
 			/* [6] Print the AST ... */
 			/*************************/
 			ast.printMe();
-			
+
+			/**********************************************************/
+			/* [6.5] Semant the AST. Throws SemanticErrorException at */
+			/*       the first semantic error.                        */
+			/**********************************************************/
+			ast.semantMe();
+
+			/* Parsing and semantic analysis succeeded */
+			fileWriter.print("OK");
+
 			/*************************/
 			/* [7] Close output file */
 			/*************************/
@@ -66,6 +72,10 @@ public class Main
 			fileWriter.print("ERROR");
 		}
 		catch (SyntaxErrorException e)
+		{
+			fileWriter.print("ERROR(" + e.getLine() + ")");
+		}
+		catch (SemanticErrorException e)
 		{
 			fileWriter.print("ERROR(" + e.getLine() + ")");
 		}

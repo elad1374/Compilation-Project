@@ -1,5 +1,7 @@
 package ast;
 
+import types.*;
+
 public class AstArrayTypedef extends AstDec
 {
     public String name;
@@ -28,4 +30,13 @@ public class AstArrayTypedef extends AstDec
 
         if (type != null) AstGraphviz.getInstance().logEdge(serialNumber, type.serialNumber);
     }
+
+	/*****************************************************************/
+	/* Owner: Student A. array X = T[] (spec 2.1, 2.3) */
+	/*****************************************************************/
+	@Override
+	public Type semantMe()
+	{
+		throw new UnsupportedOperationException("TODO(A): AstArrayTypedef.semantMe");
+	}
 }

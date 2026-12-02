@@ -1,5 +1,8 @@
 package ast;
 
+import types.*;
+import symboltable.*;
+
 /******************************************************************/
 /* EBNF Rule:                                                     */
 /* callExp ::= [ var DOT ] ID LPAREN [ exp { COMMA exp } ] RPAREN */
@@ -76,4 +79,48 @@ public class AstCallExp extends AstNode
         if (var != null) AstGraphviz.getInstance().logEdge(serialNumber, var.serialNumber);
         if (exps != null) AstGraphviz.getInstance().logEdge(serialNumber, exps.serialNumber);
     }
+
+	/*****************************************************************/
+	/* f(args) is a function call (Student C), v.f(args) is a method */
+	/* call (Student B). Each owner edits only their own method.     */
+	/*****************************************************************/
+	@Override
+	public Type semantMe()
+	{
+		return (var == null) ? semantFunctionCall() : semantMethodCall();
+	}
+
+	/*****************************************************************/
+	/* Owner: Student C. f(args): a global function, or a method of  */
+	/* the enclosing class (spec 2.5, 2.7).                          */
+	/*****************************************************************/
+	private Type semantFunctionCall()
+	{
+		SymbolTableEntry e = SymbolTable.getInstance().find(id);
+		if (e == null || e.kind != SymbolKind.FUNCTION)
+		{
+			throw semanticError();
+		}
+		TypeFunction f = (TypeFunction) e.type;
+		if (!TypeChecks.argsMatch(f.params, semantArgTypes()))
+		{
+			throw semanticError();
+		}
+		return f.returnType;
+	}
+
+	/*****************************************************************/
+	/* Owner: Student B. v.f(args): a method of v's class or one of  */
+	/* its superclasses (spec 2.2).                                  */
+	/*****************************************************************/
+	private Type semantMethodCall()
+	{
+		throw new UnsupportedOperationException("TODO(B): AstCallExp.semantMethodCall");
+	}
+
+	/* The types of the arguments in order, or null if there are none */
+	private TypeList semantArgTypes()
+	{
+		return (exps == null) ? null : exps.semantTypes();
+	}
 }

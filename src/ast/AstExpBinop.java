@@ -1,5 +1,7 @@
 package ast;
 
+import types.*;
+
 public class AstExpBinop extends AstExp
 {
 	/*****************************************************/
@@ -87,5 +89,14 @@ public class AstExpBinop extends AstExp
 		/****************************************/
 		if (left  != null) AstGraphviz.getInstance().logEdge(serialNumber,left.serialNumber);
 		if (right != null) AstGraphviz.getInstance().logEdge(serialNumber,right.serialNumber);
+	}
+
+	/*****************************************************************/
+	/* Owner: Student C. binary operators and = (spec 2.6) */
+	/*****************************************************************/
+	@Override
+	public Type semantMe()
+	{
+		throw new UnsupportedOperationException("TODO(C): AstExpBinop.semantMe");
 	}
 }

@@ -1,5 +1,7 @@
 package ast;
 
+import types.*;
+
 public class AstExpParen extends AstExp
 {
 	public AstExp exp;
@@ -54,5 +56,17 @@ public class AstExpParen extends AstExp
         /****************************************/
         if (exp != null) AstGraphviz.getInstance().logEdge(serialNumber, exp.serialNumber);
     
+	}
+
+	@Override
+	public Integer constIntValue()
+	{
+		return exp.constIntValue();
+	}
+
+	@Override
+	public Type semantMe()
+	{
+		return exp.semantMe();
 	}
 }

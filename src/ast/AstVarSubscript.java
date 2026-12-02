@@ -1,5 +1,7 @@
 package ast;
 
+import types.*;
+
 public class AstVarSubscript extends AstVar
 {
 	public AstVar var;
@@ -57,5 +59,14 @@ public class AstVarSubscript extends AstVar
 		/****************************************/
 		if (var       != null) AstGraphviz.getInstance().logEdge(serialNumber,var.serialNumber);
 		if (subscript != null) AstGraphviz.getInstance().logEdge(serialNumber,subscript.serialNumber);
+	}
+
+	/*****************************************************************/
+	/* Owner: Student C. v[e] (spec 2.3) */
+	/*****************************************************************/
+	@Override
+	public Type semantMe()
+	{
+		throw new UnsupportedOperationException("TODO(C): AstVarSubscript.semantMe");
 	}
 }

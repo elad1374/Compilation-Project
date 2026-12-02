@@ -1,5 +1,7 @@
 package ast;
 
+import types.*;
+
 /***********************************************************/
 /* List of top-level declarations: program ::= dec { dec } */
 /***********************************************************/
@@ -52,4 +54,14 @@ public class AstDecList extends AstNode
         if (head != null) AstGraphviz.getInstance().logEdge(serialNumber, head.serialNumber);
         if (tail != null) AstGraphviz.getInstance().logEdge(serialNumber, tail.serialNumber);
     }
+
+	@Override
+	public Type semantMe()
+	{
+		for (AstDecList it = this; it != null; it = it.tail)
+		{
+			if (it.head != null) it.head.semantMe();
+		}
+		return null;
+	}
 }
