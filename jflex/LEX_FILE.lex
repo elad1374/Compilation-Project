@@ -57,8 +57,10 @@ import java_cup.runtime.*;
 	/*********************************************************************************/
 	/* Create a new java_cup.runtime.Symbol with information about the current token */
 	/*********************************************************************************/
-	private Symbol symbol(int type)               {return new Symbol(type, yyline, yycolumn);}
-	private Symbol symbol(int type, Object value) {return new Symbol(type, yyline, yycolumn, value);}
+
+	/*PLEASE DONT CHANGE YYLINE+1 TO YYLINE, EFFECTS LINE NUMBERS STORED IN AST*/
+	private Symbol symbol(int type)               {return new Symbol(type, yyline+1, yycolumn);}
+	private Symbol symbol(int type, Object value) {return new Symbol(type, yyline+1, yycolumn, value);}
 
 	/*******************************************/
 	/* Enable line number extraction from main */
@@ -138,7 +140,6 @@ COMMENT_CHAR      = [a-zA-Z0-9 \t\(\)\[\]\{\}\?\!\+\-\*\/\.\;]
 
 {STRING} 			{ 
 	String text = yytext();
-	text = text.substring(1, text.length() - 1);
 	return symbol(TokenNames.STRING, text);
 }
 {INVALID_STRING} 	{ return symbol(TokenNames.LEXICAL_ERROR);}
@@ -175,6 +176,6 @@ COMMENT_CHAR      = [a-zA-Z0-9 \t\(\)\[\]\{\}\?\!\+\-\*\/\.\;]
     "*/"                { yybegin(YYINITIAL); }
     <<EOF>>             { return symbol(TokenNames.LEXICAL_ERROR); } 
     {COMMENT_CHAR}      { /*ignore*/}
-	{LineTerminator}    { /*ignore*/}
-    [^]                 { return symbol(TokenNames.LEXICAL_ERROR); } 
+    {LineTerminator}    { /*ignore*/}
+	[^]                 { return symbol(TokenNames.LEXICAL_ERROR); } 
 }
