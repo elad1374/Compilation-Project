@@ -38,6 +38,18 @@ public class AstNewExpSize extends AstNewExp
 	@Override
 	public Type semantMe()
 	{
-		throw new UnsupportedOperationException("TODO(C): AstNewExpSize.semantMe");
-	}
+		Type elemType = type.semantMe();
+        if (elemType == null || elemType.isVoid())
+            throw semanticError();
+        
+        Type size_type = exp.semantMe();
+        if (size_type == null || !size_type.isInt())
+            throw semanticError();
+        
+        Integer size_val = exp.constIntValue();
+        if (size_val != null && size_val <= 0)
+            throw semanticError();
+        
+        return new TypeArrayAlloc(elemType);
+    }
 }

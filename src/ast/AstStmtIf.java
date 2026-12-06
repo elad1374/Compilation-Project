@@ -1,5 +1,6 @@
 package ast;
 
+import symboltable.*;
 import types.*;
 
 public class AstStmtIf extends AstStmt
@@ -56,6 +57,20 @@ public class AstStmtIf extends AstStmt
 	@Override
 	public Type semantMe()
 	{
-		throw new UnsupportedOperationException("TODO(C): AstStmtIf.semantMe");
+		if (!cond.semantMe().isInt())
+            throw semanticError();
+        
+        SymbolTable.getInstance().beginScope(ScopeKind.BLOCK);
+        if (body != null)
+            body.semantMe();
+        SymbolTable.getInstance().endScope();
+
+        if (elseBody != null) { // second constractor invoked
+            SymbolTable.getInstance().beginScope(ScopeKind.BLOCK);
+            elseBody.semantMe();
+            SymbolTable.getInstance().endScope();
+        }
+
+        return null;
 	}
 }

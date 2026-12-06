@@ -82,6 +82,15 @@ public class AstStmtAssign extends AstStmt
 	@Override
 	public Type semantMe()
 	{
-		throw new UnsupportedOperationException("TODO(C): AstStmtAssign.semantMe");
+		if (exp != null) {
+			if (TypeChecks.isAssignable(var.semantMe(), exp.semantMe()))
+				return null;
+			throw semanticError();
+		}
+		else { // second constractor -> newExp != null
+			if(TypeChecks.isAssignable(var.semantMe(), newExp.semantMe()))
+				return null;
+			throw semanticError();
+		}
 	}
 }

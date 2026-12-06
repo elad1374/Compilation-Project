@@ -97,6 +97,50 @@ public class AstExpBinop extends AstExp
 	@Override
 	public Type semantMe()
 	{
-		throw new UnsupportedOperationException("TODO(C): AstExpBinop.semantMe");
+		Type left_type = left.semantMe();
+		Type right_type = right.semantMe();
+		if (left_type == null || right_type == null)
+    		throw semanticError();
+
+		switch (op)
+		{
+			case EQ:
+				if(!TypeChecks.isComparable(left_type, right_type))
+					throw semanticError();
+
+				return TypeInt.getInstance();
+			
+			case PLUS:
+				if (left_type.isInt() && right_type.isInt())
+					return TypeInt.getInstance();
+				else if (left_type.isString() && right_type.isString())
+					return TypeString.getInstance();
+				else
+					throw semanticError();
+
+			case DIVIDE:
+				if(!(left_type.isInt() && right_type.isInt()))
+					throw semanticError();
+				
+				Integer right_val = right.constIntValue();
+				if (right_val != null && right_val == 0)
+					throw semanticError();
+				
+				return TypeInt.getInstance();
+
+			case MINUS:
+			case TIMES: 
+			case LT: 
+			case GT: 
+			case AND: 
+			case OR:
+				if(!(left_type.isInt() && right_type.isInt()))
+					throw semanticError();
+
+				return TypeInt.getInstance();
+
+			default:
+				throw semanticError();
+		}
 	}
 }

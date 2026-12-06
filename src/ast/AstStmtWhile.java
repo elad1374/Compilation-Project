@@ -1,5 +1,6 @@
 package ast;
 
+import symboltable.*;
 import types.*;
 
 public class AstStmtWhile extends AstStmt
@@ -41,6 +42,14 @@ public class AstStmtWhile extends AstStmt
 	@Override
 	public Type semantMe()
 	{
-		throw new UnsupportedOperationException("TODO(C): AstStmtWhile.semantMe");
+		if (!cond.semantMe().isInt())
+            throw semanticError();
+        
+        SymbolTable.getInstance().beginScope(ScopeKind.BLOCK);
+        if (body != null)
+            body.semantMe();
+        SymbolTable.getInstance().endScope();
+
+        return null;
 	}
 }

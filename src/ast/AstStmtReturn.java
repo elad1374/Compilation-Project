@@ -1,5 +1,6 @@
 package ast;
 
+import symboltable.*;
 import types.*;
 
 public class AstStmtReturn extends AstStmt
@@ -52,6 +53,19 @@ public class AstStmtReturn extends AstStmt
 	@Override
 	public Type semantMe()
 	{
-		throw new UnsupportedOperationException("TODO(C): AstStmtReturn.semantMe");
+        TypeFunction func = SymbolTable.getInstance().currentFunction();
+        if (func == null)
+            throw semanticError();
+        
+        if (exp == null) {
+            if (func.returnType.isVoid())
+                return null;   
+            throw semanticError();
+        }
+        else {
+            if (TypeChecks.isAssignable(func.returnType, exp.semantMe()))
+                return null;
+            throw semanticError();
+        }
 	}
 }

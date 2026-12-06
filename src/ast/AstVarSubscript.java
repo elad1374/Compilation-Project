@@ -67,6 +67,18 @@ public class AstVarSubscript extends AstVar
 	@Override
 	public Type semantMe()
 	{
-		throw new UnsupportedOperationException("TODO(C): AstVarSubscript.semantMe");
+		Type varType = var.semantMe();
+		if (!(varType != null && varType.isArray()))
+			throw semanticError();
+
+		Type idxType = subscript.semantMe();
+		if (idxType == null || !idxType.isInt())
+			throw semanticError();
+
+		Integer idxVal = subscript.constIntValue();
+		if (idxVal != null && idxVal < 0)
+			throw semanticError();
+
+		return ((TypeArray) varType).elementType;
 	}
 }

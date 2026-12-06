@@ -16,15 +16,24 @@ public final class TypeChecks
 	/*******************************************************************/
 	public static boolean isAssignable(Type dst, Type src)
 	{
-		if (dst == null || src == null) return false;
-		if (dst == src && !dst.isVoid()) return true;
+		if (dst == null || src == null) 
+			return false;
 
-		// TODO(C): nil -> class/array (not int/string), subclass -> superclass,
-		//          new T[e] (TypeArrayAlloc) -> array type over exactly T
-		if (src.isNil() || src instanceof TypeArrayAlloc || (dst.isClass() && src.isClass()))
-		{
-			throw new UnsupportedOperationException("TODO(C): TypeChecks.isAssignable for nil / new T[e] / subclasses");
-		}
+		if (dst.isNil() || src.isVoid() || dst.isVoid()) 
+			return false;
+
+		if (dst == src) 
+			return true;
+
+		if (src.isNil()) 
+			return dst.isClass() || dst.isArray();
+		
+		if (dst.isClass() && src.isClass()) 
+			return ((TypeClass) src).isSubclassOf((TypeClass) dst);
+
+		if (dst.isArray() && src instanceof TypeArrayAlloc) 
+			return ((TypeArray) dst).elementType == ((TypeArrayAlloc) src).elementType;
+
 		return false;
 	}
 
@@ -33,15 +42,25 @@ public final class TypeChecks
 	/*******************************************************************/
 	public static boolean isComparable(Type a, Type b)
 	{
-		if (a == null || b == null) return false;
-		if (a.isVoid() || b.isVoid()) return false;
-		if (a == b) return true;
+		if (a == null || b == null) 
+			return false;
+		if (a.isVoid() || b.isVoid())
+			return false;
 
-		// TODO(C): nil vs class/array (not int/string), class vs subclass in either direction
-		if (a.isNil() || b.isNil() || (a.isClass() && b.isClass()))
-		{
-			throw new UnsupportedOperationException("TODO(C): TypeChecks.isComparable for nil / subclasses");
-		}
+		if (a.isNil() && b.isNil())
+			return true;
+
+		if (a.isNil()) 
+			return b.isClass() || b.isArray();
+		if (b.isNil()) 
+			return a.isClass() || a.isArray();
+
+		if (a == b) 
+			return true;
+
+		if (a.isClass() && b.isClass()) 
+			return ((TypeClass) a).isSubclassOf((TypeClass) b) || ((TypeClass) b).isSubclassOf((TypeClass) a);
+
 		return false;
 	}
 
