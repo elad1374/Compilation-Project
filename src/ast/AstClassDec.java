@@ -1,6 +1,7 @@
 package ast;
 
 import types.*;
+import symboltable.*;
 
 /********************************************************************************/
 /* Please note!!!                                                               */
@@ -86,6 +87,27 @@ public class AstClassDec extends AstDec
 	@Override
 	public Type semantMe()
 	{
-		throw new UnsupportedOperationException("TODO(B): AstClassDec.semantMe");
+        SymbolTable table = SymbolTable.getInstance();
+        SymbolTableEntry nameEntry = table.findInCurrentScope(this.name);
+        if (nameEntry != null){
+            throw semanticError();
+        }
+        TypeClass father = null;
+        if (this.superClassName != null)
+        {
+            SymbolTableEntry superClassEntry = table.find(this.superClassName);
+            if (superClassEntry==null || superClassEntry.kind!=SymbolKind.TYPE || !superClassEntry.type.isClass()){
+                throw semanticError();
+            }
+            father = (TypeClass) superClassEntry.type;
+        }
+
+        TypeClass this_class = new TypeClass(father,this.name);
+        table.enter(this.name,this_class,SymbolKind.TYPE);
+
+        table.beginClassScope(this_class);
+        this.fields.semantMe();
+        table.endScope();
+        return null;
 	}
 }

@@ -115,7 +115,16 @@ public class AstCallExp extends AstNode
 	/*****************************************************************/
 	private Type semantMethodCall()
 	{
-		throw new UnsupportedOperationException("TODO(B): AstCallExp.semantMethodCall");
+		Type t = var.semantMe();
+		if (!t.isClass()) throw semanticError();
+		TypeClassVarDec member = ((TypeClass) t).findMember(this.id);
+		if (member==null || !member.isMethod()) throw semanticError();
+		TypeFunction f = (TypeFunction) member.t;
+		if (!TypeChecks.argsMatch(f.params, semantArgTypes()))
+		{
+			throw semanticError();
+		}
+		return f.returnType;
 	}
 
 	/* The types of the arguments in order, or null if there are none */

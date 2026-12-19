@@ -1,6 +1,7 @@
 package ast;
 
 import types.*;
+import symboltable.*;
 
 public class AstCField extends AstNode
 {
@@ -94,6 +95,49 @@ public class AstCField extends AstNode
 	@Override
 	public Type semantMe()
 	{
-		throw new UnsupportedOperationException("TODO(B): AstCField.semantMe");
+        TypeClass cls = SymbolTable.getInstance().currentClass();
+        if (varDec != null) semantField(cls);
+        else semantMethod(cls);
+        return null;
 	}
+
+    private void semantField(TypeClass cls)
+    {
+        Type t = this.varDec.semantDeclaredType();
+        if(cls.findMember(this.varDec.name)!=null){
+            throw semanticError();
+        }
+        this.varDec.semantInitializer(t);
+        SymbolTable.getInstance().enter(this.varDec.name,t,SymbolKind.VARIABLE);
+        cls.addMember(this.varDec.name,t);
+    }
+
+    private void semantMethod(TypeClass cls)
+    {
+        TypeFunction t = this.funcDec.semantSignature();
+        if (cls.findOwnMember(t.name)!=null){
+            throw semanticError();
+        }
+        TypeClassVarDec member = cls.findMember(t.name);
+        if (member!=null && (!member.isMethod() || !sameSignature(t,(TypeFunction) member.t))) {
+            throw semanticError();
+        }
+        SymbolTable.getInstance().enter(this.funcDec.name,t,SymbolKind.FUNCTION);
+        cls.addMember(this.funcDec.name,t);
+        this.funcDec.semantBody(t);
+    }
+
+    private static boolean sameSignature(TypeFunction a, TypeFunction b)
+    {
+        TypeList a_params = a.params;
+        TypeList b_params = b.params;
+        if (a.returnType!=b.returnType) return false;
+        while (a_params != null && b_params != null)
+        {
+            if (a_params.head!=b_params.head) return false;
+            a_params = a_params.tail;
+            b_params = b_params.tail;
+        }
+        return a_params == null && b_params == null;
+    }
 }

@@ -34,6 +34,8 @@ public class AstNewExpType extends AstNewExp
 	@Override
 	public Type semantMe()
 	{
-		throw new UnsupportedOperationException("TODO(B): AstNewExpType.semantMe");
+        Type t = this.type.semantMe();
+        if (!t.isClass()) throw semanticError();
+        return t;
 	}
 }

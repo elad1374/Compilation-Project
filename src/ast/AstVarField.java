@@ -66,6 +66,10 @@ public class AstVarField extends AstVar
 	@Override
 	public Type semantMe()
 	{
-		throw new UnsupportedOperationException("TODO(B): AstVarField.semantMe");
+		Type t = this.var.semantMe();
+		if (!t.isClass()) throw semanticError();
+		TypeClassVarDec member = ((TypeClass) t).findMember(this.fieldName);
+		if (member==null || member.isMethod()) throw semanticError();
+		return member.t;
 	}
 }

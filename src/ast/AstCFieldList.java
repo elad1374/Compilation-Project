@@ -58,9 +58,13 @@ public class AstCFieldList extends AstNode
 	/*****************************************************************/
 	/* Owner: Student B. class member list (spec 2.2) */
 	/*****************************************************************/
-	@Override
-	public Type semantMe()
-	{
-		throw new UnsupportedOperationException("TODO(B): AstCFieldList.semantMe");
-	}
+    @Override
+    public Type semantMe()
+    {
+        for (AstCFieldList it = this; it != null; it = it.tail)
+        {
+            if (it.head != null) it.head.semantMe();
+        }
+        return null;
+    }
 }
